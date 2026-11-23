@@ -15,7 +15,7 @@ app_status_t app_init(I2C_HandleTypeDef *hi2c, UART_HandleTypeDef *hlpuart) {
 }
 
 
-void app_loop() {
+void app_loop(void) {
 
 }
 

@@ -7,21 +7,21 @@
 C_SRCS += \
 ../App/Src/app.c \
 ../App/Src/bms.c \
-../App/Src/bq692000pwr.c \
+../App/Src/bq76920.c \
 ../App/Src/hotswap.c \
 ../App/Src/telem_link.c 
 
 OBJS += \
 ./App/Src/app.o \
 ./App/Src/bms.o \
-./App/Src/bq692000pwr.o \
+./App/Src/bq76920.o \
 ./App/Src/hotswap.o \
 ./App/Src/telem_link.o 
 
 C_DEPS += \
 ./App/Src/app.d \
 ./App/Src/bms.d \
-./App/Src/bq692000pwr.d \
+./App/Src/bq76920.d \
 ./App/Src/hotswap.d \
 ./App/Src/telem_link.d 
 
@@ -33,7 +33,7 @@ App/Src/%.o App/Src/%.su App/Src/%.cyclo: ../App/Src/%.c App/Src/subdir.mk
 clean: clean-App-2f-Src
 
 clean-App-2f-Src:
-	-$(RM) ./App/Src/app.cyclo ./App/Src/app.d ./App/Src/app.o ./App/Src/app.su ./App/Src/bms.cyclo ./App/Src/bms.d ./App/Src/bms.o ./App/Src/bms.su ./App/Src/bq692000pwr.cyclo ./App/Src/bq692000pwr.d ./App/Src/bq692000pwr.o ./App/Src/bq692000pwr.su ./App/Src/hotswap.cyclo ./App/Src/hotswap.d ./App/Src/hotswap.o ./App/Src/hotswap.su ./App/Src/telem_link.cyclo ./App/Src/telem_link.d ./App/Src/telem_link.o ./App/Src/telem_link.su
+	-$(RM) ./App/Src/app.cyclo ./App/Src/app.d ./App/Src/app.o ./App/Src/app.su ./App/Src/bms.cyclo ./App/Src/bms.d ./App/Src/bms.o ./App/Src/bms.su ./App/Src/bq76920.cyclo ./App/Src/bq76920.d ./App/Src/bq76920.o ./App/Src/bq76920.su ./App/Src/hotswap.cyclo ./App/Src/hotswap.d ./App/Src/hotswap.o ./App/Src/hotswap.su ./App/Src/telem_link.cyclo ./App/Src/telem_link.d ./App/Src/telem_link.o ./App/Src/telem_link.su
 
 .PHONY: clean-App-2f-Src
 

@@ -1,4 +1,4 @@
-App/Src/bq692000pwr.o: ../App/Src/bq692000pwr.c ../App/Inc/bq692000pwr.h \
+App/Src/bq76920.o: ../App/Src/bq76920.c ../App/Inc/bq76920.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h \
  ../Core/Inc/stm32g4xx_hal_conf.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h \
@@ -28,8 +28,8 @@ App/Src/bq692000pwr.o: ../App/Src/bq692000pwr.c ../App/Inc/bq692000pwr.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h \
- ../App/Inc/app_status.h ../App/Src/bq_details.h
-../App/Inc/bq692000pwr.h:
+ ../App/Inc/app_status.h ../App/Inc/bq_details.h
+../App/Inc/bq76920.h:
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h:
 ../Core/Inc/stm32g4xx_hal_conf.h:
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h:
@@ -60,4 +60,4 @@ App/Src/bq692000pwr.o: ../App/Src/bq692000pwr.c ../App/Inc/bq692000pwr.h \
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h:
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h:
 ../App/Inc/app_status.h:
-../App/Src/bq_details.h:
+../App/Inc/bq_details.h:

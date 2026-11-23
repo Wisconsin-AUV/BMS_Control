@@ -6,7 +6,7 @@
  */
 
 #include "bms.h"
-#include "bq692000pwr.h"
+#include "bq76920.h"
 
 app_status_t bms_init(I2C_HandleTypeDef *hi2c) {
 

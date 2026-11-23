@@ -1,6 +1,6 @@
 "./App/Src/app.o"
 "./App/Src/bms.o"
-"./App/Src/bq692000pwr.o"
+"./App/Src/bq76920.o"
 "./App/Src/hotswap.o"
 "./App/Src/telem_link.o"
 "./Core/Src/gpio.o"
