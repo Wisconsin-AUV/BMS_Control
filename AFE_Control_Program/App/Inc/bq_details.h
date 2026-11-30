@@ -30,6 +30,7 @@
 #define BQ_MASK_OV (1 << 2) // Overvoltage fault event indicator
 #define BQ_MASK_SCD (1 << 1) // Short circuit in discharge fault event indicator.
 #define BQ_MASK_OCD (1 << 0) // Over current in discharge fault event indicator.
+#define BQ_SYS_STAT_FAULTS_VERIFY_MASK (BQ_MASK_OVRD_ALERT || BQ_MASK_UV || BQ_MASK_OV || BQ_MASK_SCD || BQ_MASK_OCD)
 
 /*
  * CELL BAL
@@ -171,6 +172,11 @@
 
 #define BQ_R_AT_0C_Ohms  27280
 #define BQ_V3p3_in_uV 3300000
+
+/*
+ * Coulomb Counter Reading
+ */
+#define BQ_REG_CC 0x32 // read 2 bytes from this address and combine to keep read atomic
 
 /*
  * Reserved Bit Masks

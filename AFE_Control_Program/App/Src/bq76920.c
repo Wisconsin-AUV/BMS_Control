@@ -379,6 +379,27 @@ app_status_t bq_get_temperature_reading_C(float *temperature_C) {
 }
 
 /*
+ * returns the coulomb counter reading in mV
+ */
+app_status_t bq_get_cc_reading_mV(float *cc_reading_mV) {
+	uint8_t buffer_cc_reading[2];
+	int16_t cc_reading_adc; // signed value
+	float uV_LSB_const = 8.44; // used in calculation
+
+	// read upper and lower cc values
+	if (bq_read(BQ_REG_CC, buffer_cc_reading, sizeof(buffer_cc_reading)) != APP_OK) {
+		return BQ_ERR_I2C;
+	}
+	// grab adc value
+	cc_reading_adc = (buffer_cc_reading[0] << 8);
+	cc_reading_adc |= buffer_cc_reading[1];
+
+	*cc_reading_mV = cc_reading_adc * uV_LSB_const; // calculation based on datasheet (8.3.1.1.3)
+
+	return APP_OK;
+}
+
+/*
  * Sets Cell balancing registers
  */
 app_status_t bq_set_cell_bal(bq_cell_bal_t *bq_cell_bal) {
@@ -438,6 +459,22 @@ app_status_t bq_set_chg(bool on) {
 	}
 
 	return bq_write_and_compare(BQ_REG_SYS_CTRL2, &buff_sys_ctrl2, BQ_SYS_CTRL2_VERIFY_MASK); // write and verify
+}
+
+/*
+ * clears sys_stat faults based on input
+ * 0 = clear that fault
+ * 1 = leave fault as is
+ */
+app_status_t bq_clear_sys_stat_faults(bq_sys_stat_t *sys_stat) {
+	uint8_t sys_stat_buffer = 0;
+	sys_stat_buffer |= (sys_stat->ocd << BQ_MASK_OCD);
+	sys_stat_buffer |= (sys_stat->ov << BQ_MASK_OV);
+	sys_stat_buffer |= (sys_stat->overd_alert << BQ_MASK_OVRD_ALERT);
+	sys_stat_buffer |= (sys_stat->scd << BQ_MASK_SCD);
+	sys_stat_buffer |= (sys_stat->uv << BQ_MASK_UV);
+
+	return bq_write_and_compare(BQ_REG_SYS_STAT, &sys_stat_buffer, BQ_SYS_STAT_FAULTS_VERIFY_MASK);
 }
 
 
