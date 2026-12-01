@@ -1,7 +1,7 @@
 ## Dev info
 Author: Conner O'Reilly
 Wisc email: ccoreilly@wisc.edu
-Last modified date: 09/29/2026
+Last modified date: 12/01/2026
 Other contact info(optional): oreillyconner@protonmail.com
 
 ## BMS/AFE FIRMWARE
