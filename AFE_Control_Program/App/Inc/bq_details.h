@@ -30,7 +30,7 @@
 #define BQ_MASK_OV (1 << 2) // Overvoltage fault event indicator
 #define BQ_MASK_SCD (1 << 1) // Short circuit in discharge fault event indicator.
 #define BQ_MASK_OCD (1 << 0) // Over current in discharge fault event indicator.
-#define BQ_SYS_STAT_FAULTS_VERIFY_MASK (BQ_MASK_OVRD_ALERT || BQ_MASK_UV || BQ_MASK_OV || BQ_MASK_SCD || BQ_MASK_OCD)
+#define BQ_SYS_STAT_FAULTS_VERIFY_MASK (BQ_MASK_OVRD_ALERT | BQ_MASK_UV | BQ_MASK_OV | BQ_MASK_SCD | BQ_MASK_OCD)
 
 /*
  * CELL BAL

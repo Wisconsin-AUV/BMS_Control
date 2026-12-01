@@ -7,8 +7,8 @@
 ../App/Src/bq76920.c:307:14:bq_get_cell_voltages_mV	40	static
 ../App/Src/bq76920.c:332:14:bq_get_battery_voltage_mV	24	static
 ../App/Src/bq76920.c:354:14:bq_get_temperature_reading_C	88	static
-../App/Src/bq76920.c:384:14:bq_get_cc_reading_mV	24	static
-../App/Src/bq76920.c:405:14:bq_set_cell_bal	32	static
-../App/Src/bq76920.c:424:14:bq_set_dsg	24	static
-../App/Src/bq76920.c:446:14:bq_set_chg	24	static
-../App/Src/bq76920.c:469:14:bq_clear_sys_stat_faults	24	static
+../App/Src/bq76920.c:384:14:bq_get_cc_reading_uV	32	static
+../App/Src/bq76920.c:408:14:bq_set_cell_bal	32	static
+../App/Src/bq76920.c:427:14:bq_set_dsg	24	static
+../App/Src/bq76920.c:449:14:bq_set_chg	24	static
+../App/Src/bq76920.c:472:14:bq_clear_sys_stat_faults	24	static

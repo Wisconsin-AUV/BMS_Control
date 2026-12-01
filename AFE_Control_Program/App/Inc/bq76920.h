@@ -41,7 +41,9 @@ app_status_t bq_get_cell_voltages_mV(bq_cell_voltage_mV_t *bq_cell_voltage_mV);
 app_status_t bq_set_cell_bal(bq_cell_bal_t *bq_cell_bal);
 app_status_t bq_get_battery_voltage_mV(uint16_t *battery_voltage_mV);
 app_status_t bq_get_temperature_reading_C(float *temperature_C);
+app_status_t bq_get_cc_reading_uV(float *cc_reading_uV);
 app_status_t bq_set_dsg(bool on);
 app_status_t bq_set_chg(bool on);
+app_status_t bq_clear_sys_stat_faults(bq_sys_stat_t *sys_stat);
 
 #endif /* INC_BQ76920_H_ */
