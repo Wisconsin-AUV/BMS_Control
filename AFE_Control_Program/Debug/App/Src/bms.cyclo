@@ -1,1 +1,9 @@
-../App/Src/bms.c:11:14:bms_init	1
+../App/Src/bms.c:21:21:bms_read_system_status	1
+../App/Src/bms.c:28:21:bms_read_cell_voltages	1
+../App/Src/bms.c:36:21:bms_read_pack_current	3
+../App/Src/bms.c:56:21:bms_read_temperature	1
+../App/Src/bms.c:63:21:bms_read_fet_states	1
+../App/Src/bms.c:70:21:bms_check_sys_stat	7
+../App/Src/bms.c:95:21:bms_check_cell_voltages	4
+../App/Src/bms.c:121:14:bms_init	1
+../App/Src/bms.c:128:14:bms_loop	10

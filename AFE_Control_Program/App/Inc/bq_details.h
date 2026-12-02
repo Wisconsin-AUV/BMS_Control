@@ -22,14 +22,6 @@
  * SYS_STAT
  */
 #define BQ_REG_SYS_STAT 0x00
-// bit masks (these bits remain latched to 1 if not cleared)
-#define BQ_MASK_CC_READY (1 << 7) // Indicates that a fresh coulomb counter reading is available
-#define BQ_MASK_DEVICE_XREADY (1 << 5) // Internal chip fault indicator. When this bit is set to 1, it should be cleared by the host.
-#define BQ_MASK_OVRD_ALERT (1 << 4) //  External pull-up on the ALERT pin indicator. Only active when ALERT pin is not already being driven high by the AFE itself.
-#define BQ_MASK_UV (1 << 3) // Undervoltage fault event indicator
-#define BQ_MASK_OV (1 << 2) // Overvoltage fault event indicator
-#define BQ_MASK_SCD (1 << 1) // Short circuit in discharge fault event indicator.
-#define BQ_MASK_OCD (1 << 0) // Over current in discharge fault event indicator.
 #define BQ_SYS_STAT_FAULTS_VERIFY_MASK (BQ_MASK_OVRD_ALERT | BQ_MASK_UV | BQ_MASK_OV | BQ_MASK_SCD | BQ_MASK_OCD)
 
 /*

@@ -19,6 +19,8 @@ typedef enum {
 	// telem_link (0x20 - 0x2F)
 	// hotswap (0x30 - 0x3F)
 	// bms (0x40 - 0x4F)
+	BMS_ERR_CC_NR = 0x40,
+	BMS_ERR_FET_SWAP = 0x42
 } app_status_t;
 
 

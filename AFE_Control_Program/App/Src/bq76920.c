@@ -308,6 +308,7 @@ app_status_t bq_get_cell_voltages_mV(bq_cell_voltage_mV_t *bq_cell_voltage_mV) {
 	int16_t cell_mV;
 	uint8_t buffer_cell_adc[NUM_CHANNELS*2]; // need BOTH HI and LO
 	uint16_t cell_adc_final = 0;
+	int16_t cell_voltage_mV[NUM_CHANNELS];
 
 	// read all upper and lower adc values
 	if (bq_read(BQ_REG_VC1, buffer_cell_adc, sizeof(buffer_cell_adc)) != APP_OK) { // returns HI and THEN LO for each cell.
@@ -321,8 +322,15 @@ app_status_t bq_get_cell_voltages_mV(bq_cell_voltage_mV_t *bq_cell_voltage_mV) {
 		// convert to mV (use formula given in datasheet -> V(cell) = GAIN x ADC(cell) + OFFSET. Keep units in mid
 		cell_mV = adc_gain_uv * cell_adc_final / 1000 + adc_offset_mV; // divide by 1000 to convert uV to mV
 		// store value
-		bq_cell_voltage_mV->cell_voltage_mV[i] = cell_mV;
+		cell_voltage_mV[i] = cell_mV;
 	}
+
+	// only want cells 1-3 & 5
+	bq_cell_voltage_mV->cell_voltage_mV[0] = cell_voltage_mV[0];
+	bq_cell_voltage_mV->cell_voltage_mV[1] = cell_voltage_mV[1];
+	bq_cell_voltage_mV->cell_voltage_mV[2] = cell_voltage_mV[2];
+	bq_cell_voltage_mV->cell_voltage_mV[3] = cell_voltage_mV[4];
+
 	return APP_OK;
 }
 
@@ -403,6 +411,19 @@ app_status_t bq_get_cc_reading_uV(float *cc_reading_uV) {
 }
 
 /*
+ * returns the status of both fets. True is ON, false is OFF (as in Charge is ON if true)
+ */
+app_status_t bq_get_fet_status(bool *CHG, bool *DSG) {
+	uint8_t sys_ctrl_buffer;
+	if (bq_read(BQ_REG_SYS_CTRL2, &sys_ctrl_buffer, sizeof(sys_ctrl_buffer)) != APP_OK) {
+		return BQ_ERR_I2C;
+	}
+	*CHG = sys_ctrl_buffer & BQ_MASK_CHG_ON;
+	*DSG = sys_ctrl_buffer & BQ_MASK_DSG_ON;
+	return APP_OK;
+}
+
+/*
  * Sets Cell balancing registers
  */
 app_status_t bq_set_cell_bal(bq_cell_bal_t *bq_cell_bal) {
@@ -421,7 +442,7 @@ app_status_t bq_set_cell_bal(bq_cell_bal_t *bq_cell_bal) {
 }
 
 /*
- * Either sets the discharge FET to on or off
+ * Either sets the discharge to on or off (by modifying the FET)
  * Read, modify, write
  */
 app_status_t bq_set_dsg(bool on) {
@@ -443,7 +464,7 @@ app_status_t bq_set_dsg(bool on) {
 }
 
 /*
- * Either sets the charge FET to on or off
+ * Either sets charge to on or off (by modifying the FET)
  * Read, modify, write
  */
 app_status_t bq_set_chg(bool on) {
@@ -469,7 +490,7 @@ app_status_t bq_set_chg(bool on) {
  * 1 = clear that fault
  * 0 = leave fault as is
  */
-app_status_t bq_clear_sys_stat_faults(bq_sys_stat_t *sys_stat) {
+app_status_t bq_clear_sys_stat(bq_sys_stat_t *sys_stat) {
 	uint8_t sys_stat_buffer = 0;
 	// clear faults based on function input (writing a 1 clears the fault, writing a 0 keeps it as is
 	if (sys_stat->cc_ready) {
